@@ -117,6 +117,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <section id="convidados-3" class="dos" data-s="24"><h2>Sob vigilância</h2><div class="row"></div></section>
 <section id="graudos" class="dos" data-s="24"><h2>Os graúdos</h2><div class="row"></div></section>
 
+<footer><button type="button" id="passagem">2026/2027 - A Passagem</button></footer>
 </main>
 
 <style>
@@ -229,7 +230,7 @@ document.addEventListener('fullscreenchange',()=>{if(!!document.fullscreenElemen
 let idle;const wake=()=>{document.body.classList.add('on');clearTimeout(idle);idle=setTimeout(()=>document.body.classList.remove('on'),4000)};
 for(const x of['mousemove','pointerdown','keydown'])addEventListener(x,wake);wake();
 let shift=0;
-addEventListener('keydown',e=>{if(!tv()||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key;
+addEventListener('keydown',e=>{if(document.body.classList.contains('org')||!tv()||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key;
  if(k==='ArrowRight'||k==='PageDown')go(cur+1);else if(k==='ArrowLeft'||k==='PageUp')go(cur-1);
  else if(k===' '&&e.target.tagName!=='BUTTON')toggle();else if(k==='f'||k==='F')full();
  else if(k==='t'||k==='T')shift=shift?0:NY-10000-Date.now();else return;e.preventDefault()});
@@ -256,6 +257,131 @@ mark();tick();setInterval(tick,200);
 // Impede a TV ou o portátil de adormecer, quando o browser o permite
 const lock=()=>{try{navigator.wakeLock&&document.visibilityState==='visible'&&navigator.wakeLock.request('screen').catch(()=>{})}catch(e){}};
 lock();document.addEventListener('visibilitychange',lock);
+}
+</script>
+<style>
+footer{background:#2a140b;text-align:center;padding:3rem 3rem 13rem}
+footer button{padding:1rem;font-size:2.4rem;color:var(--dim);cursor:default;-webkit-tap-highlight-color:transparent}
+#org [hidden]{display:none!important}
+#org{display:none;min-height:100vh;background:#2a140b;padding:5rem 10rem 7rem}
+body.org #deck,body.org nav{display:none}body.org #org{display:block}
+#org header{display:flex;flex-wrap:wrap;gap:1.4rem;align-items:center;margin-bottom:3rem}
+#org h2{font-size:6rem;flex:1 1 auto}
+#org h3{font-size:3.8rem;margin-bottom:2rem}
+#org .cols{display:grid;grid-template-columns:1fr 1.15fr 1.15fr;gap:3rem;align-items:start}
+#org .pan{background:var(--paper);color:var(--dark);border-radius:1rem;padding:3rem;font-size:2.4rem}
+#org .b{min-height:5.4rem;padding:.6rem 2.2rem;border-radius:.8rem;background:var(--dark);color:var(--ink);font-size:2.3rem;line-height:1.2}
+#org .b.l{background:none;color:inherit;box-shadow:inset 0 0 0 .2rem currentColor}
+#org .b.k{background:var(--red)}
+#org .b:disabled{opacity:.4;cursor:default}
+#org .pan :focus-visible{outline-color:var(--red)}
+#org input,#org textarea{font:inherit;color:var(--dark);background:#f4eee0;border:.2rem solid #7d5f34;border-radius:.8rem;padding:.8rem 1.2rem;width:100%;min-height:5.4rem}
+#org textarea{min-height:16rem;line-height:1.4;resize:vertical;display:block}
+#org label{display:block;font-weight:700;margin:2rem 0 .6rem}
+#org form{display:flex;gap:1rem;margin-top:2rem}#org form input{flex:1}
+#gl{display:grid;gap:.8rem}
+#gl button{min-height:5.4rem;padding:.8rem 1.6rem;text-align:left;border-radius:.8rem;background:#e2c896}
+#gl button[aria-pressed=true]{background:var(--dark);color:var(--ink)}
+#sg{display:flex;flex-wrap:wrap;gap:.8rem}
+#pl li{display:flex;align-items:center;gap:.8rem;padding:.6rem 0;border-bottom:.1rem solid #7d5f3488}
+#pl span{flex:1;overflow-wrap:anywhere}
+#pl input{width:9rem;flex:none;text-align:center;-moz-appearance:textfield}
+#pl .s{flex:none;width:5.4rem;height:5.4rem;border-radius:.8rem;background:var(--dark);color:var(--ink);font-size:3rem;line-height:1}
+#pl .x{background:none;color:var(--dark)}
+.rk li{display:flex;align-items:baseline;gap:1.6rem;padding:.9rem 0;border-bottom:.1rem solid #7d5f3488}
+.rk b{flex:none;width:4rem;font-weight:400}.rk span{flex:1;overflow-wrap:anywhere}.rk em{font-style:normal;font-size:3rem}
+.rk small{display:block;font-size:2.1rem;color:var(--red)}
+#org .acts{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2.4rem}
+#say{margin-top:1.4rem}#org p.hint{font-size:2.2rem;margin-top:1.4rem}
+#big{display:none}
+#org.show .cols,#org.show .ed{display:none}#org.show #big{display:block}
+#big .rk{columns:2;column-gap:10rem}
+#big .rk li{break-inside:avoid;font-size:4.2rem;padding:1.3rem 0;border-color:#e2ad4544}#big .rk b,#big .rk em{color:var(--gold)}#big .rk em{font-size:5rem}#big .rk small{font-size:2.6rem;color:var(--dim)}
+#big p{color:var(--dim);margin-bottom:2rem}
+@media (max-aspect-ratio:5/4),(max-width:800px){
+#graudos{padding-bottom:4rem!important}footer{padding-bottom:15rem}
+#org{padding:4rem 2.4rem 6rem}#org h2{font-size:5.4rem;flex-basis:100%}
+#org .cols{grid-template-columns:minmax(0,1fr)}#org .pan{padding:2.6rem 2.2rem;font-size:2.5rem}
+#org .b,#org input,#gl button{min-height:6.7rem;font-size:2.5rem}#pl .s{width:6.7rem;height:6.7rem}
+#big .rk{columns:1}#big .rk li{font-size:3.4rem}
+}
+</style>
+<div id="org">
+  <header><h2 id="org-t">Organização</h2>
+    <button class="b l ed" id="o-undo" disabled>Anular</button><button class="b l" id="o-edit" hidden>Voltar à edição</button><button class="b l" id="o-close">Voltar à festa</button></header>
+  <div class="cols">
+    <div class="pan"><h3>Jogos</h3><div id="gl"></div>
+      <form id="g-form"><input id="g-name" aria-label="Nome do novo jogo" placeholder="Novo jogo" maxlength="40" autocomplete="off"><button class="b">Juntar</button></form>
+      <label id="sg-l">Sugestões</label><div id="sg"></div></div>
+    <div class="pan"><h3 id="g-title"></h3><ul id="pl"></ul>
+      <form id="p-form"><input id="p-name" aria-label="Nome do jogador ou equipa" placeholder="Jogador ou equipa" maxlength="30" autocomplete="off"><button class="b">Juntar</button></form>
+      <div id="g-more"><label for="g-rules">Regras e notas</label><textarea id="g-rules" maxlength="1500" placeholder="Escreve aqui como se joga"></textarea><div class="acts"><button class="b l" id="g-del">Retirar jogo</button></div></div></div>
+    <div class="pan"><h3>Classificação</h3><ol class="rk" id="rk"></ol>
+      <div class="acts"><button class="b k" id="o-share">Partilhar</button><button class="b" id="o-big">Ver em grande</button></div>
+      <p id="say" role="status"></p><textarea id="o-copy" hidden readonly aria-label="Texto para copiar"></textarea>
+      <p class="hint">Os pontos ficam guardados neste aparelho. Quem recebe o link vê a classificação do momento em que a partilhaste.</p></div>
+  </div>
+  <div id="big"><p id="big-p"></p><ol class="rk" id="rk2"></ol></div>
+</div>
+<script>
+{
+const $=i=>document.getElementById(i),B=document.body,KEY='lafamilia-org-v1',SITE='https://aanafigueiredoo.github.io/LaFamilia/';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const SUG=[
+['Cidade Dorme','Cada pessoa recebe um papel em segredo. De noite, a máfia escolhe uma vítima. De dia, todos discutem e votam em quem acham culpado. Ganha a cidade se apanhar a máfia toda.'],
+['Quem sou eu?','Cada pessoa tem um nome colado na testa e só pode fazer perguntas de sim ou não. Ganha quem adivinhar primeiro.'],
+['Duas verdades e uma mentira','Cada pessoa conta três histórias sobre si e uma é falsa. Quem descobrir a mentira ganha um ponto.'],
+['Mímica','Em equipas, um minuto por ronda. Um ponto por cada palavra adivinhada.']];
+let id=0;const nid=()=>Date.now().toString(36)+(id++);
+const fresh=()=>({p:[...document.querySelectorAll('.card h3')].map(e=>({id:nid(),n:e.textContent})),g:[{id:nid(),n:'Poker',r:'',s:{}}]});
+let st;try{st=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!st||!Array.isArray(st.p)||!Array.isArray(st.g))st=fresh();
+let sel=st.g[0]&&st.g[0].id,past=[],snap=null;
+const keep=()=>{past.push(JSON.stringify(st));if(past.length>60)past.shift()};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){$('say').textContent='Este browser não deixou guardar os pontos. Não feches a página.'}$('o-undo').disabled=!past.length};
+const game=()=>st.g.find(g=>g.id===sel);
+const pts=n=>n===1?'1 ponto':n+' pontos';
+const rank=()=>{const a=(snap?snap.r.map(([n,t])=>({n,t})):st.p.map(p=>({n:p.n,t:st.g.reduce((k,g)=>k+(g.s[p.id]||0),0)}))).map((x,i)=>({...x,i})).sort((x,y)=>y.t-x.t||x.i-y.i);
+ const any=a.some(x=>x.t);a.forEach((x,i)=>x.pos=!any?'':i&&a[i-1].t===x.t?a[i-1].pos:i+1);return a};
+const ranking=()=>{const h=rank().map(x=>`<li><b>${x.pos}</b><span>${esc(x.n)}${x.pos===1&&x.t>0?'<small>Padrinho em exercício</small>':''}</span><em class="num">${x.t}</em></li>`).join('');$('rk').innerHTML=$('rk2').innerHTML=h};
+const draw=()=>{const g=game();
+ $('gl').innerHTML=st.g.map(x=>`<button data-g="${esc(x.id)}" aria-pressed="${x.id===sel}">${esc(x.n)}</button>`).join('')||'<p>Ainda não há jogos. Junta o primeiro.</p>';
+ const free=SUG.filter(s=>!st.g.some(x=>x.n===s[0]));$('sg').innerHTML=free.map(s=>`<button class="b l" data-s="${SUG.indexOf(s)}">${esc(s[0])}</button>`).join('');$('sg-l').hidden=!free.length;
+ $('g-title').textContent=g?'Pontos: '+g.n:'Jogadores';$('g-more').hidden=!g;if(g)$('g-rules').value=g.r;
+ $('pl').innerHTML=st.p.map(p=>`<li data-p="${esc(p.id)}"><span>${esc(p.n)}</span>${g?`<button class="s" data-d="-1" aria-label="Tirar um ponto a ${esc(p.n)}">−</button><input type="number" step="1" inputmode="numeric" aria-label="Pontos de ${esc(p.n)}" value="${g.s[p.id]||0}"><button class="s" data-d="1" aria-label="Dar um ponto a ${esc(p.n)}">+</button>`:''}<button class="s x" data-x aria-label="Retirar ${esc(p.n)}">×</button></li>`).join('');
+ ranking();save()};
+$('gl').onclick=e=>{const b=e.target.closest('[data-g]');if(b){sel=b.dataset.g;draw()}};
+const addG=(n,r)=>{keep();const g={id:nid(),n,r,s:{}};st.g.push(g);sel=g.id;draw()};
+$('sg').onclick=e=>{const b=e.target.closest('[data-s]');if(b)addG(...SUG[b.dataset.s])};
+$('g-form').onsubmit=e=>{e.preventDefault();const n=$('g-name').value.trim();if(n){$('g-name').value='';addG(n,'')}};
+$('p-form').onsubmit=e=>{e.preventDefault();const n=$('p-name').value.trim();if(n){$('p-name').value='';keep();st.p.push({id:nid(),n});draw()}};
+$('g-del').onclick=()=>{keep();st.g=st.g.filter(g=>g.id!==sel);sel=st.g[0]&&st.g[0].id;draw()};
+$('g-rules').onchange=e=>{const g=game();if(g){keep();g.r=e.target.value;save()}};
+$('pl').onclick=e=>{const b=e.target.closest('button');if(!b)return;const li=b.closest('li'),p=li.dataset.p,g=game();keep();
+ if('x' in b.dataset){st.p=st.p.filter(x=>x.id!==p);draw();return}
+ g.s[p]=(g.s[p]||0)+ +b.dataset.d;li.querySelector('input').value=g.s[p];ranking();save()};
+$('pl').onchange=e=>{const p=e.target.closest('li').dataset.p,v=Math.round(+e.target.value)||0;keep();game().s[p]=v;e.target.value=v;ranking();save()};
+$('o-undo').onclick=()=>{if(past.length){st=JSON.parse(past.pop());if(!game())sel=st.g[0]&&st.g[0].id;draw()}};
+
+// Partilha: a classificação vai dentro do próprio link, sem servidor
+const pack=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const unpack=s=>{try{const o=JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/')))));if(!Array.isArray(o.r))return null;return{t:+o.t||0,r:o.r.slice(0,60).map(x=>[String(x[0]).slice(0,40),Math.round(+x[1])||0])}}catch(e){return null}};
+$('o-share').onclick=async()=>{const a=rank(),url=SITE+'#pontos-'+pack({t:Date.now(),r:a.map(x=>[x.n,x.t])});
+ const top=a.filter(x=>x.t).slice(0,5).map(x=>`${x.pos}. ${x.n}, ${pts(x.t)}`).join('\n'),txt=`Livro de contas da Família\n${top||'Ainda sem pontos. Suspeito.'}\n\n${url}`;
+ $('o-copy').hidden=true;
+ if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({text:txt});return}catch(e){if(e.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(txt);$('say').textContent='Copiado. Cola no grupo da Família.'}
+ catch(e){$('o-copy').hidden=false;$('o-copy').value=txt;$('o-copy').select();$('say').textContent='Copia o texto abaixo e cola no grupo.'}};
+
+let y=0,was=false;
+const big=v=>{$('org').classList.toggle('show',v);$('org-t').textContent=v?'Classificação':'Organização';$('o-edit').hidden=!v||!!snap;
+ $('big-p').textContent=snap&&snap.t?'Contas fechadas em '+new Date(snap.t).toLocaleString('pt-PT',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}):'A Família não esquece quem deve pontos.';ranking();scrollTo(0,0)};
+$('o-big').onclick=()=>big(true);$('o-edit').onclick=()=>big(false);
+const route=()=>{const h=location.hash,m=h.match(/^#pontos-([\w-]+)$/);snap=m?unpack(m[1]):null;const on=h==='#organizacao'||!!snap;
+ if(on&&!was)y=scrollY;B.classList.toggle('org',on);if(on){if(B.classList.contains('auto'))$('b-play').click();if(!snap)draw();big(!!snap)}else if(was)scrollTo(0,y);was=on};
+$('passagem').onclick=()=>{location.hash='organizacao'};
+$('o-close').onclick=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash=''}route()};
+addEventListener('hashchange',route);route();
 }
 </script>
 </body>
